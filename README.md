@@ -1,5 +1,7 @@
 # MediTurno 🩺
 
+[![CI](https://github.com/pmenendez-itsqme/mediturno/actions/workflows/ci.yml/badge.svg)](https://github.com/pmenendez-itsqme/mediturno/actions/workflows/ci.yml)
+
 Sistema web de **turnos médicos en línea** con recordatorios por SMS, desarrollado como proyecto final de la asignatura **Metodología de Desarrollo de Software** (Instituto Tecnológico Superior Quito Metropolitano). El proyecto recorre todo el ciclo de vida del software (SDLC) con la metodología **Scrum**.
 
 > **Problema:** en la Clínica San Rafael (caso ficticio) los pacientes hacen filas de hasta 2 horas para conseguir una cita y el 18 % no asiste sin avisar.
@@ -22,7 +24,7 @@ Sistema web de **turnos médicos en línea** con recordatorios por SMS, desarrol
 Requisitos: **Node.js 22.13 o superior** (se usa la base de datos SQLite que trae Node, sin instalar nada más).
 
 ```bash
-git clone https://github.com/<usuario>/mediturno.git
+git clone https://github.com/pmenendez-itsqme/mediturno.git
 cd mediturno
 npm install
 npm start          # abre http://localhost:3000
