@@ -9,6 +9,7 @@ on:
   pull_request:
     branches: [main, develop]
     paths: ['src/**', 'public/**', 'tests/**', 'package*.json', '.github/workflows/**']
+  workflow_dispatch:   # permite ejecutarlo a mano desde la pestaña Actions
 
 jobs:
   pruebas:
