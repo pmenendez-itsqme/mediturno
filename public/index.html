@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediTurno · Citas médicas en línea</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">+</span> MediTurno <small>Clínica San Rafael</small></div>
+    <nav id="nav"></nav>
+    <div id="sesion" class="sesion"></div>
+  </header>
+
+  <main id="app">
+    <!-- Acceso -->
+    <section id="v-acceso" class="vista">
+      <div class="hero">
+        <h1>Tu cita médica en menos de 3 minutos, sin hacer fila.</h1>
+        <p>Regístrate, elige especialidad y médico, reserva tu turno y recibe un recordatorio por SMS un día antes.</p>
+      </div>
+      <div class="card auth">
+        <div class="tabs">
+          <button class="tab activa" data-tab="login">Ingresar</button>
+          <button class="tab" data-tab="registro">Crear cuenta</button>
+        </div>
+        <form id="f-login" class="form">
+          <label>Correo <input name="correo" type="email" required autocomplete="email"></label>
+          <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="btn">Ingresar</button>
+          <p class="msg" id="m-login"></p>
+        </form>
+        <form id="f-registro" class="form oculto" novalidate>
+          <label>Cédula <input name="cedula" inputmode="numeric" maxlength="10" required><span class="err" data-err="cedula"></span></label>
+          <label>Nombres completos <input name="nombres" required><span class="err" data-err="nombres"></span></label>
+          <label>Correo <input name="correo" type="email" required><span class="err" data-err="correo"></span></label>
+          <label>Celular (para recordatorios SMS) <input name="telefono" inputmode="numeric" maxlength="10" placeholder="09XXXXXXXX"><span class="err" data-err="telefono"></span></label>
+          <label>Contraseña (mín. 8 caracteres) <input name="password" type="password" required autocomplete="new-password"><span class="err" data-err="password"></span></label>
+          <button class="btn">Crear cuenta</button>
+          <p class="msg" id="m-registro"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Paciente: agendar -->
+    <section id="v-agendar" class="vista oculto">
+      <h2>Agendar una cita</h2>
+      <div class="card pasos">
+        <label>1. Especialidad <select id="s-esp"></select></label>
+        <label>2. Médico <select id="s-med"></select></label>
+      </div>
+      <div class="card">
+        <h3>3. Elige un turno libre <small id="info-med"></small></h3>
+        <div id="dias" class="dias"><p class="vacio">Selecciona un médico para ver sus turnos.</p></div>
+      </div>
+      <p class="msg" id="m-agendar"></p>
+    </section>
+
+    <!-- Paciente: mis citas -->
+    <section id="v-mis" class="vista oculto">
+      <h2>Mis citas</h2>
+      <div id="lista-mis" class="lista"></div>
+    </section>
+
+    <!-- Recepción: citas del día -->
+    <section id="v-dia" class="vista oculto">
+      <h2>Citas del día</h2>
+      <div class="barra">
+        <input type="date" id="f-dia">
+        <button class="btn sec" id="b-recordatorios">Enviar recordatorios SMS pendientes</button>
+        <span class="msg" id="m-dia"></span>
+      </div>
+      <div class="card"><table class="tabla"><thead><tr><th>Hora</th><th>Código</th><th>Paciente</th><th>Médico</th><th>Estado</th><th></th></tr></thead><tbody id="t-dia"></tbody></table></div>
+    </section>
+
+    <!-- Recepción: horarios -->
+    <section id="v-horarios" class="vista oculto">
+      <h2>Horarios de médicos</h2>
+      <div class="card pasos"><label>Médico <select id="s-med-h"></select></label></div>
+      <div class="card">
+        <table class="tabla"><thead><tr><th>Día</th><th>Desde</th><th>Hasta</th><th></th></tr></thead><tbody id="t-horarios"></tbody></table>
+        <form id="f-horario" class="fila">
+          <select name="dia_semana"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select>
+          <input type="time" name="hora_inicio" value="08:00" required>
+          <input type="time" name="hora_fin" value="12:00" required>
+          <button class="btn">Agregar bloque</button>
+        </form>
+        <form id="f-libre" class="fila">
+          <input type="date" name="fecha" required>
+          <button class="btn sec">Marcar día libre</button>
+          <span id="libres" class="muted"></span>
+        </form>
+        <p class="msg" id="m-horarios"></p>
+      </div>
+    </section>
+
+    <!-- Recepción: reporte -->
+    <section id="v-reporte" class="vista oculto">
+      <h2>Reporte de ausentismo</h2>
+      <div class="barra"><input type="month" id="f-mes"></div>
+      <div class="card"><table class="tabla"><thead><tr><th>Médico</th><th>Especialidad</th><th>Atendidas</th><th>Ausentes</th><th>% ausentismo</th></tr></thead><tbody id="t-reporte"></tbody></table></div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <div id="dlg-cuerpo"></div>
+    <div class="acciones" id="dlg-acciones"></div>
+  </dialog>
+
+  <footer class="pie">MediTurno · Proyecto académico (SDLC con Scrum) · Los SMS y correos se simulan en la consola del servidor.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
